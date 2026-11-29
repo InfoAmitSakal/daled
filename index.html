@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="סטודיו טיפוגרפי אינטראקטיבי לשינוי משקל האות ד׳ ולייצוא SVG">
+<meta name="theme-color" content="#242520">
+<title>ד׳ משתנה</title>
+<link rel="preload" href="./fonts/cardo-hebrew-bold.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Cardo;src:url("./fonts/cardo-latin-regular.woff2") format("woff2");font-style:normal;font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Cardo;src:url("./fonts/cardo-hebrew-regular.woff2") format("woff2");font-style:normal;font-weight:400;font-display:swap;unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:Cardo;src:url("./fonts/cardo-latin-bold.woff2") format("woff2");font-style:normal;font-weight:700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Cardo;src:url("./fonts/cardo-hebrew-bold.woff2") format("woff2");font-style:normal;font-weight:700;font-display:swap;unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+:root{color-scheme:dark;--page:#242520;--panel:#2c2e27;--ink:#f2f2df;--muted:#bec0ab;--line:#494d3f;--acid:#e5ecab;--dark:#202219;font-family:Cardo,"Times New Roman",serif;font-synthesis:none}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);padding:clamp(20px,4.4vw,64px)}
+main{max-width:1296px;margin-inline:auto}
+header{border-block-end:1px solid var(--line);margin-block-end:24px;padding-block-end:24px}
+h1,h2,p{margin:0;font-weight:400}
+h1{font-size:clamp(3rem,7vw,6.9rem);font-weight:700;letter-spacing:-.018em;line-height:1.06;margin-inline-start:.04em}
+header p{font-size:1.125rem;color:var(--muted);margin-block-start:13px}
+.studio{display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,340px);gap:16px}
+.stage{color:var(--dark);background:radial-gradient(ellipse at 48% 28%,#f3f5cc 0,var(--acid) 72%,#dce59e 100%);border-radius:5px;position:relative;overflow:hidden;display:grid;place-items:center;min-height:440px;height:clamp(440px,58vh,710px)}
+.stage::before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle,#414824 1px,transparent 1.3px);background-size:17px 17px;opacity:.12;pointer-events:none}
+.stage svg{width:100%;height:100%;z-index:1;max-height:100%;display:block;overflow:hidden}
+.guide{stroke:#677044;stroke-opacity:.55;stroke-width:1;stroke-dasharray:4 5;vector-effect:non-scaling-stroke}
+.stage .tag{position:absolute;z-index:2;left:18px;bottom:17px;font-size:.875rem;letter-spacing:.07em;color:#303823}
+.controls{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:clamp(18px,2.4vw,32px);min-width:0}
+.controls h2{font-size:1.35rem}
+.axis{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.axis span{color:var(--muted);font-size:.875rem;letter-spacing:.07em}
+output{display:block;margin-block:19px 21px;color:var(--acid);font-size:clamp(3.2rem,5.4vw,5rem);line-height:1;letter-spacing:-.025em;text-align:right;font-variant-numeric:lining-nums tabular-nums}
+.range{direction:ltr;width:100%;height:40px;display:block;margin:0;appearance:none;-webkit-appearance:none;background:transparent;cursor:ew-resize}
+.range::-webkit-slider-runnable-track{height:3px;border-radius:2px;background:linear-gradient(90deg,var(--acid) var(--progress),#626752 var(--progress))}
+.range::-moz-range-track{height:3px;border-radius:2px;background:linear-gradient(90deg,var(--acid) var(--progress),#626752 var(--progress))}
+.range::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;background:var(--acid);border:2px solid var(--panel);box-shadow:0 0 0 1px var(--acid);width:17px;height:17px;border-radius:50%;margin-top:-7px}
+.range::-moz-range-thumb{background:var(--acid);border:2px solid var(--panel);box-shadow:0 0 0 1px var(--acid);width:13px;height:13px;border-radius:50%}
+.presets{display:grid;grid-template-columns:repeat(3,1fr);direction:ltr;gap:5px}
+button{font:inherit;cursor:pointer;border-radius:3px}
+.presets button{min-height:38px;background:transparent;border:1px solid transparent;color:var(--muted);font-size:1rem}
+.presets button:hover,.presets button[aria-pressed=true]{background:#373b30;color:var(--acid);border-color:var(--line)}
+.actions{margin-block-start:auto;padding-block-start:28px;display:grid;gap:9px}
+.actions button{min-height:45px;font-weight:400;font-size:1rem}
+.save{background:var(--acid);border:1px solid var(--acid);color:var(--dark);display:flex;justify-content:center;align-items:center;gap:9px}
+.save:hover{background:#f1f5cd}
+.save svg{width:17px;height:17px}
+.reset{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.reset:hover{background:#373b30}
+:focus-visible{outline:2px solid #f5f7d4;outline-offset:4px}
+@media(max-width:700px){header{margin-block-end:14px;padding-block-end:17px}.studio{grid-template-columns:1fr;gap:12px}.stage{min-height:0;height:clamp(235px,77vw,460px)}.actions{grid-template-columns:1.5fr 1fr;padding-block-start:17px}output{margin-block:10px 5px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>ד׳ משתנה</h1>
+<p>שינוי משקל האות, מדק לשמן</p>
+</header>
+<div class="studio">
+<section class="stage" aria-label="תצוגה חיה">
+<svg viewBox="10 194 1055 963" role="img" aria-label="האות ד׳ במשקל הנבחר">
+<path class="guide" d="M28 287.5H1047 M28 1062.5H1047"/>
+<path id="glyph" fill="#24251b" d="M640.8,486.9h-178.8s0,108.2,0,108.2c0,0,329.6,10,225.6,467.4h266.6c24.8-82.4-19.2-457.4-313.1-510.8v-21.3c0,0,61.9-.3,61.9-.3,31.7-.2,62.4-3.6,93.3-10.6,23.3-5.3,45-12.8,65.8-24.1,38.7-20.8,66.8-54.8,79-97.1,5.7-19.7,8.8-39.1,8.9-59.7l.2-51.1H120c0,0-.1,252.7-.1,252.7l520.8-209.2v155.9Z"/>
+</svg>
+<span class="tag" dir="ltr">SVG</span>
+</section>
+<section class="controls" aria-labelledby="weight-label">
+<div class="axis"><h2 id="weight-label"><label for="weight">משקל</label></h2><span>WGHT</span></div>
+<output id="value" for="weight" dir="ltr" aria-live="off">500</output>
+<input class="range" id="weight" type="range" min="100" max="900" value="500" step="1" style="--progress:50%">
+<div class="presets" aria-label="משקלים מוכנים">
+<button type="button" data-weight="100" aria-pressed="false">דק</button>
+<button type="button" data-weight="500" aria-pressed="true">מקורי</button>
+<button type="button" data-weight="900" aria-pressed="false">שמן</button>
+</div>
+<div class="actions">
+<button class="save" id="save" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4" stroke-linecap="round" stroke-linejoin="round"/></svg>הורדת SVG</button>
+<button class="reset" id="reset" type="button">איפוס למשקל המקורי</button>
+</div>
+</section>
+</div>
+</main>
+<script>
+const commands = ['M','L','C','C','L','C','L','C','C','C','C','C','L','L','C','L','L'];
+// All masters share corresponding nodes and handles. Cap height and baseline stay fixed.
+const thin = [
+  [674,506],[506,506],[506,506,506,566,506,566],
+  [506,566,865,626,754,1062.5],[885,1062.5],
+  [910,977,874,594,674.3,548],[674.3,523],
+  [674.3,523,734,522.7,734,522.7],[763,522.5,792,518,817,509],
+  [838,502,856,490,871,477],[897,454,916,415,920,378],
+  [922,361,923,348,923.2,332],[923.4,287.5],[141,287.5],
+  [141,287.5,140.9,459,140.9,459],[673.9,314],[673.9,506],
+];
+const regular = [
+  [640.8,486.9],[462,486.9],[462,486.9,462,595.1,462,595.1],
+  [462,595.1,791.6,605.1,687.6,1062.5],[954.2,1062.5],
+  [979,980.1,935,605.1,641.1,551.7],[641.1,530.4],
+  [641.1,530.4,703,530.1,703,530.1],[734.7,529.9,765.4,526.5,796.3,519.5],
+  [819.6,514.2,841.3,506.7,862.1,495.4],[900.8,474.6,928.9,440.6,941.1,398.3],
+  [946.8,378.6,949.9,359.2,950,338.6],[950.2,287.5],[120,287.5],
+  [120,287.5,119.9,540.2,119.9,540.2],[640.7,331],[640.7,486.9],
+];
+const heavy = [
+  [601,469],[427,469],[427,469,427,635,427,635],
+  [427,635,715,638,620,1062.5],[987,1062.5],
+  [1014,969,977,620,601.3,563],[601.3,542],
+  [601.3,542,686,541.7,686,541.7],[720,541.5,755,539,794,532],
+  [824,526.7,853,518,877,506],[926,481,958,452,975,411],
+  [985,387,989,364,989.2,342],[989.4,287.5],[98,287.5],
+  [98,287.5,97.9,604,97.9,604],[600.9,354],[600.9,469],
+];
+const range = document.querySelector('#weight');
+const value = document.querySelector('#value');
+const glyph = document.querySelector('#glyph');
+const initialShape = glyph.getAttribute('d');
+const presets = [...document.querySelectorAll('[data-weight]')];
+
+function pathAt(weight) {
+  if (weight === 500) return initialShape;
+  const endpoint = weight < 500 ? thin : heavy;
+  const factor = Math.abs(weight - 500) / 400;
+  const segments = regular.map((coordinates, segmentIndex) => {
+    const points = coordinates.map((coordinate, pointIndex) => {
+      const target = endpoint[segmentIndex][pointIndex];
+      return Math.round((coordinate + factor * (target - coordinate)) * 1000) / 1000;
+    });
+    return commands[segmentIndex] + points.join(' ');
+  });
+  return segments.join(' ') + ' Z';
+}
+
+function render() {
+  const weight = Number(range.value);
+  glyph.setAttribute('d', pathAt(weight));
+  range.style.setProperty('--progress', (weight - 100) / 8 + '%');
+  value.textContent = weight;
+  const active = presets.find(button => Number(button.dataset.weight) === weight);
+  range.setAttribute('aria-valuetext', active ? weight + ' ' + active.textContent : String(weight));
+  for (const button of presets) button.setAttribute('aria-pressed', String(button === active));
+}
+
+function selectWeight(weight) {
+  range.value = weight;
+  render();
+}
+
+range.addEventListener('input', render);
+for (const button of presets) button.addEventListener('click', () => selectWeight(button.dataset.weight));
+document.querySelector('#reset').addEventListener('click', () => selectWeight(500));
+document.querySelector('#save').addEventListener('click', () => {
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350"><path d="' + pathAt(Number(range.value)) + '"/></svg>';
+  const url = URL.createObjectURL(new Blob([svg], {type:'image/svg+xml;charset=utf-8'}));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'dalet-' + range.value + '.svg';
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 5000);
+});
+render();
+</script>
+</body>
+</html>
