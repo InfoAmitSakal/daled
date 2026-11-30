@@ -4,7 +4,7 @@
 
 ## פתיחה במחשב
 
-פתחו את `index.html` בדפדפן. כל קובצי Cardo כלולים בתיקיית `fonts`. הפרויקט עובד כאתר סטטי בלי התקנה או תהליך בנייה.
+פתחו את `index.html` בדפדפן. כל קובצי Google Sans כלולים בתיקיית `fonts`. הפרויקט עובד כאתר סטטי בלי התקנה או תהליך בנייה.
 
 ## העלאה ל־GitHub Pages
 
@@ -16,4 +16,4 @@
 
 ## פונט
 
-Cardo מאת David J. Perry. נוסח הרישיון נמצא בקובץ [fonts/OFL.txt](fonts/OFL.txt).
+Google Sans מאת צוות Google Sans. נוסח הרישיון נמצא בקובץ [fonts/OFL.txt](fonts/OFL.txt).
